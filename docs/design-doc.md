@@ -10,7 +10,7 @@ Most, if not all my classes host their assignments in different places (BrightSp
 
 ## Solution
 
-The assignment aggregator keeps manually entered assignments together, lists unfinished work by deadline, and marks assignments complete by ID. A plain-text email command and cron installer support reminders at 12AM and 6PM daily after SMTP configuration. Real inbox delivery and scheduled execution still need account-specific verification.
+The assignment aggregator keeps manually entered assignments together, lists unfinished work by deadline, and marks assignments complete by ID. A plain-text email command and cron installer support reminders at 12AM and 6PM daily after SMTP configuration. Gmail inbox delivery and a real cron-triggered test were verified. The midnight/6 PM schedule is installed; its first regular run is still upcoming.
 
 ## MVP
 

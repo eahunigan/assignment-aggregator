@@ -13,10 +13,13 @@ Checked on November 30, 2026, on macOS.
 
 The TLS integration used temporary test credentials and a local test certificate. It did not contact an external provider or deliver to an inbox.
 
-## Still needs a configured account
+## Gmail and cron verification
 
-- A real message accepted by the chosen SMTP provider and received in the intended inbox
-- Installing the schedule and verifying an actual midnight or 6 PM run
+- Gmail accepted a real summary, which was confirmed in the recipient inbox.
+- A temporary cron test exposed a macOS Documents-folder permission error.
+- Running from a checkout under ~/Projects resolved that error. The original checkout and the scheduled checkout share the same local assignment data.
+- The midnight/6 PM cron entry is installed. An earlier temporary cron test successfully sent through Gmail; that test entry was removed afterward.
+- The first regular midnight/6 PM slot has not yet occurred. The computer must stay awake and online for it to run.
 
 ## Build history
 

@@ -148,7 +148,7 @@ bash tests/workflow.sh
 
 The tests use temporary files. They check date validation, sorting, completion, empty lists, class filtering, damaged JSON, email output/failure handling, and cron installation without replacing your real crontab. No extra testing libraries are required.
 
-Current validation: the local workflow tests and fresh-clone setup pass. Real curl also delivered a summary through a certificate-verified local TLS SMTP test server. Delivery through an external provider to an inbox and an actual midnight/6 PM run still need to be checked with a configured account. The schedule is not installed automatically when you clone or run the tracker.
+Current validation: the local workflow tests and fresh-clone setup pass. Real curl also delivered a summary through a certificate-verified local TLS SMTP test server. Gmail SMTP delivery and a real cron-triggered test email were verified on November 30, 2026. The daily midnight/6 PM schedule is installed; the test used a temporary earlier run time rather than waiting for a daily slot. The schedule is not installed automatically when you clone or run the tracker.
 
 ## Roadmap
 
@@ -161,7 +161,7 @@ Current validation: the local workflow tests and fresh-clone setup pass. Real cu
 - [x] Add SMTP delivery and a cron installer
 - [x] Test the local workflow and error handling
 - [x] Filter assignments by class — Schedule feature, built on `feature/filter-by-class`
-- [ ] Verify a real email and scheduled delivery with a configured account
+- [x] Verify Gmail delivery and a real cron-triggered test; install the midnight/6 PM schedule
 - [ ] Edit assignment details after adding them
 - [ ] Highlight assignments due within 24 hours
 
