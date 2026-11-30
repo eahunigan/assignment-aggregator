@@ -148,7 +148,7 @@ bash tests/workflow.sh
 
 The tests use temporary files. They check date validation, sorting, completion, empty lists, class filtering, damaged JSON, email output/failure handling, and cron installation without replacing your real crontab. No extra testing libraries are required.
 
-Current validation: the local workflow tests pass. Real SMTP delivery and an actual midnight/6 PM run still need to be checked with a configured account. The schedule is not installed automatically when you clone or run the tracker.
+Current validation: the local workflow tests and fresh-clone setup pass. Real curl also delivered a summary through a certificate-verified local TLS SMTP test server. Delivery through an external provider to an inbox and an actual midnight/6 PM run still need to be checked with a configured account. The schedule is not installed automatically when you clone or run the tracker.
 
 ## Roadmap
 
