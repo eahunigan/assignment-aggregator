@@ -14,6 +14,7 @@ usage() {
 Usage:
   ./aggregator.sh add "assignment name" "class" YYYY-MM-DD
   ./aggregator.sh list
+  ./aggregator.sh complete ID
   ./aggregator.sh help
 HELP
 }
@@ -85,11 +86,20 @@ list_assignments() {
             (.[] | "\(.id) | \(.due) | \(.class) | \(.name)") end' "$ASSIGNMENTS_FILE"
 }
 
+complete_assignment() {
+    [[ $# -eq 1 && "$1" =~ ^[1-9][0-9]*$ ]] || fail 'Use: complete ID (a positive number)'
+    open_data
+    jq -e --arg id "$1" 'any(.[]; (.id | tostring) == $id)' "$ASSIGNMENTS_FILE" >/dev/null || fail 'Assignment not found.'
+    save_data --arg id "$1" 'map(if (.id | tostring) == $id then .complete = true else . end)'
+    printf 'Assignment %s marked complete.\n' "$1"
+}
+
 command=${1:-help}
 if (( $# > 0 )); then shift; fi
 case "$command" in
     add) add_assignment "$@" ;;
     list) list_assignments "$@" ;;
+    complete) complete_assignment "$@" ;;
     help|--help|-h) usage ;;
     *) usage >&2; fail "Unknown command: $command" ;;
 esac
