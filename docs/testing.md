@@ -20,4 +20,4 @@ The TLS integration used temporary test credentials and a local test certificate
 
 ## Build history
 
-The planning commits predate implementation. Implementation and the class-filter feature were added on November 30. The feature was tested along with the original workflow on `feature/filter-by-class`, then merged into main. This history does not demonstrate implementation spread over the assignment's multiweek window.
+The planning commits predate implementation. Implementation and the class-filter feature were added on November 30. The feature was tested along with the original workflow on a separate feature branch, then merged into main. That branch is now named `feature/filter-by-class`. This history does not demonstrate implementation spread over the assignment's multiweek window.
