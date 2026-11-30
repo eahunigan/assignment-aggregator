@@ -27,6 +27,11 @@ expect_error "$app" add 'Name' '  ' 2026-12-01
 expect_error "$app" add $'Two\nlines' 'CS' 2026-12-01
 expect_error "$app" add 'Missing arguments'
 expect_error "$app" nonsense
+expect_error "$app" list '  '
+expect_error "$app" list 'CS 193' extra
+[[ "$("$app" list 'No such class')" == 'No unfinished assignments' ]]
+[[ "$("$app" list 'CS 193' | wc -l | tr -d ' ')" == 3 ]]
+! "$app" list 'CS 193' | grep -q 'Earlier reading'
 "$app" add 'Leap day' 'CS 193' 2028-02-29
 "$app" complete 1
 "$app" complete 1
