@@ -10,7 +10,7 @@ Most, if not all my classes host their assignments in different places (BrightSp
 
 ## Solution
 
-I am going to build an assignment aggregator that will combine all of my assignments and send me an email at 12AM and 6PM daily about updates. The assignments will be entered manually, but the app will allow you to mark them as complete and organize your day accordingly.
+The assignment aggregator keeps manually entered assignments together, lists unfinished work by deadline, and marks assignments complete by ID. A plain-text email command and cron installer support reminders at 12AM and 6PM daily after SMTP configuration. Real inbox delivery and scheduled execution still need account-specific verification.
 
 ## MVP
 
@@ -53,12 +53,16 @@ Step 7 also includes setting up the cron schedule.
 
 [Editable diagram source](system-diagram.drawio)
 
-The diagram shows the commands and scheduled emails. Matching numbers show which steps read or update the JSON file.
+The diagram shows the command entry points, local JSON storage, class filtering, and the summary used by the terminal and email command. Cron starts the same email command at midnight and 6 PM after installation.
 
 ## Future Plans
 
 - Edit assignment details after adding them.
-- Filter assignments by class.
+- Filter assignments by class — implemented and tested on its own feature branch.
 - Highlight assignments due within 24 hours.
 
 ![Assignment Aggregator system diagram](system-diagram.png)
+
+## Implementation Notes
+
+Commands take arguments in the terminal instead of opening interactive prompts. Due dates use YYYY-MM-DD. The extra Schedule feature is class filtering. The summary command also gives a preview without email credentials. See the README for setup, tests, and current limitations.
