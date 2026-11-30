@@ -13,7 +13,7 @@ usage() {
     cat <<'HELP'
 Usage:
   ./aggregator.sh add "assignment name" "class" YYYY-MM-DD
-  ./aggregator.sh list
+  ./aggregator.sh list ["class"]
   ./aggregator.sh complete ID
   ./aggregator.sh summary
   ./aggregator.sh email
@@ -80,9 +80,11 @@ add_assignment() {
 }
 
 list_assignments() {
-    [[ $# -eq 0 ]] || fail 'Use: list'
+    [[ $# -le 1 ]] || fail 'Use: list ["class"]'
+    if [[ $# -eq 1 && ! "$1" =~ [^[:space:]] ]]; then fail 'Class cannot be blank.'; fi
     open_data
-    jq -r '[.[] | select(.complete == false)] | sort_by(.due, .id) |
+    jq -r --arg class "${1:-}" '[.[] | select(.complete == false) |
+        select($class == "" or .class == $class)] | sort_by(.due, .id) |
         if length == 0 then "No unfinished assignments"
         else "ID | Due | Class | Assignment",
             (.[] | "\(.id) | \(.due) | \(.class) | \(.name)") end' "$ASSIGNMENTS_FILE"
