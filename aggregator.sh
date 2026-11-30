@@ -15,6 +15,7 @@ Usage:
   ./aggregator.sh add "assignment name" "class" YYYY-MM-DD
   ./aggregator.sh list
   ./aggregator.sh complete ID
+  ./aggregator.sh summary
   ./aggregator.sh help
 HELP
 }
@@ -94,12 +95,19 @@ complete_assignment() {
     printf 'Assignment %s marked complete.\n' "$1"
 }
 
+summary() {
+    [[ $# -eq 0 ]] || fail 'Use: summary'
+    printf 'Assignment summary — %s\n\n' "$(date '+%Y-%m-%d')"
+    list_assignments
+}
+
 command=${1:-help}
 if (( $# > 0 )); then shift; fi
 case "$command" in
     add) add_assignment "$@" ;;
     list) list_assignments "$@" ;;
     complete) complete_assignment "$@" ;;
+    summary) summary "$@" ;;
     help|--help|-h) usage ;;
     *) usage >&2; fail "Unknown command: $command" ;;
 esac
