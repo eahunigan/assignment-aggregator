@@ -13,6 +13,7 @@ usage() {
     cat <<'HELP'
 Usage:
   ./aggregator.sh add "assignment name" "class" YYYY-MM-DD
+  ./aggregator.sh list
   ./aggregator.sh help
 HELP
 }
@@ -75,10 +76,20 @@ add_assignment() {
     printf 'Added assignment %s: %s\n' "$next_id" "$1"
 }
 
+list_assignments() {
+    [[ $# -eq 0 ]] || fail 'Use: list'
+    open_data
+    jq -r '[.[] | select(.complete == false)] | sort_by(.due, .id) |
+        if length == 0 then "No unfinished assignments"
+        else "ID | Due | Class | Assignment",
+            (.[] | "\(.id) | \(.due) | \(.class) | \(.name)") end' "$ASSIGNMENTS_FILE"
+}
+
 command=${1:-help}
 if (( $# > 0 )); then shift; fi
 case "$command" in
     add) add_assignment "$@" ;;
+    list) list_assignments "$@" ;;
     help|--help|-h) usage ;;
     *) usage >&2; fail "Unknown command: $command" ;;
 esac
