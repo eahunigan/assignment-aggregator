@@ -16,6 +16,7 @@ Usage:
   ./aggregator.sh list
   ./aggregator.sh complete ID
   ./aggregator.sh summary
+  ./aggregator.sh email
   ./aggregator.sh help
 HELP
 }
@@ -108,6 +109,7 @@ case "$command" in
     list) list_assignments "$@" ;;
     complete) complete_assignment "$@" ;;
     summary) summary "$@" ;;
+    email) source "$ROOT/scripts/email.sh"; send_email "$@" ;;
     help|--help|-h) usage ;;
     *) usage >&2; fail "Unknown command: $command" ;;
 esac

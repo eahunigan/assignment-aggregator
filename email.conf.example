@@ -1,0 +1,7 @@
+# Copy to ~/.config/assignment-aggregator/email.conf and set chmod 600
+# Use your provider's SMTP server and app password, not your normal password
+SMTP_URL='smtps://smtp.gmail.com:465'
+SMTP_USER='your-address@gmail.com'
+SMTP_PASSWORD='your-app-password'
+EMAIL_FROM='your-address@gmail.com'
+EMAIL_TO='your-address@gmail.com'

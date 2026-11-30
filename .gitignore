@@ -4,3 +4,5 @@
 !.env.example
 data/assignments.json
 *.log
+
+email.conf
