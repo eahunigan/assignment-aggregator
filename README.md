@@ -171,8 +171,6 @@ Run one command that changes assignments at a time. Updates use a temporary file
 
 ## Demo
 
-
-
 [Recording checklist](docs/recording-checklist.md)
 
 ## Planning Documents
